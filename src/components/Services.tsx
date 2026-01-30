@@ -44,7 +44,7 @@ const Services = () => {
       style={{ backgroundImage: `url(${bgServices})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }}
     >
       {/* Overlay */}
-      <div className="absolute inset-0 bg-background/95" />
+      <div className="absolute inset-0 bg-background/75" />
       
       <div className="container mx-auto px-4 relative z-10">
         {/* Header with Image */}
