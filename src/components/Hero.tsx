@@ -1,5 +1,6 @@
-import { Phone, MapPin, Clock } from 'lucide-react';
+import { Phone, MapPin, Clock, ShoppingBag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
 import heroBg from '@/assets/hero-bg.jpg';
 
 const Hero = () => {
@@ -49,7 +50,7 @@ const Hero = () => {
               Diagnóstico preciso, reparo ágil e atendimento honesto.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
               <Button 
                 asChild
                 size="lg"
@@ -70,6 +71,20 @@ const Hero = () => {
                 <a href="#sobre">
                   Conheça nossa história
                 </a>
+              </Button>
+            </div>
+
+            {/* Botão Vitrine */}
+            <div className="mb-12">
+              <Button 
+                asChild
+                size="lg"
+                className="bg-gradient-primary hover:opacity-90 font-semibold text-lg px-8 shadow-lg"
+              >
+                <Link to="/vitrine">
+                  <ShoppingBag className="w-5 h-5 mr-2" />
+                  Ver nossa vitrine
+                </Link>
               </Button>
             </div>
 
