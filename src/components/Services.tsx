@@ -1,6 +1,7 @@
 import { Wrench, Search, Settings, MessageSquare, Shield, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import servicesImage from '@/assets/services-image.jpg';
+import bgServices from '@/assets/bg-services.jpg';
 
 const Services = () => {
   const services = [
@@ -37,8 +38,15 @@ const Services = () => {
   ];
 
   return (
-    <section id="servicos" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+    <section 
+      id="servicos" 
+      className="py-20 relative"
+      style={{ backgroundImage: `url(${bgServices})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-background/95" />
+      
+      <div className="container mx-auto px-4 relative z-10">
         {/* Header with Image */}
         <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
           {/* Left - Text */}

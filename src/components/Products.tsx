@@ -1,5 +1,6 @@
 import { Smartphone, Shield, Headphones, Battery, Cable, Speaker, Keyboard, Lightbulb, Coffee, Tablet, Camera, Plug } from 'lucide-react';
 import productsImage from '@/assets/products-image.jpg';
+import bgProducts from '@/assets/bg-products.jpg';
 
 const Products = () => {
   const products = [
@@ -18,8 +19,15 @@ const Products = () => {
   ];
 
   return (
-    <section id="produtos" className="py-20 bg-secondary/30">
-      <div className="container mx-auto px-4">
+    <section 
+      id="produtos" 
+      className="py-20 relative"
+      style={{ backgroundImage: `url(${bgProducts})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-background/90" />
+      
+      <div className="container mx-auto px-4 relative z-10">
         {/* Header with Image */}
         <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
           {/* Left - Image */}

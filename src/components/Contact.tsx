@@ -1,5 +1,6 @@
 import { MapPin, Phone, Mail, Clock, Instagram, Facebook } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import bgContact from '@/assets/bg-contact.jpg';
 
 const Contact = () => {
   const contactInfo = [
@@ -31,8 +32,15 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contato" className="py-20 bg-secondary/30">
-      <div className="container mx-auto px-4">
+    <section 
+      id="contato" 
+      className="py-20 relative"
+      style={{ backgroundImage: `url(${bgContact})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-background/90" />
+      
+      <div className="container mx-auto px-4 relative z-10">
         {/* Section Title */}
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-1 bg-primary/10 text-primary font-semibold text-sm rounded-full mb-4">
