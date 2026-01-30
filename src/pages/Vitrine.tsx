@@ -18,12 +18,12 @@ const Vitrine = () => {
   }, []);
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col">
+    <div className="h-screen overflow-hidden flex flex-col pt-20">
       {/* Header fixo - 80px (h-20) */}
       <Header />
       
       {/* Iframe ocupando o espaço restante: 100vh - 80px (header) */}
-      <main className="flex-1" style={{ height: 'calc(100vh - 80px)' }}>
+      <main className="flex-1 h-full">
         <iframe 
           src="https://elitecell-ng.egestor.com.br/vitrine/" 
           className="w-full h-full border-none"
