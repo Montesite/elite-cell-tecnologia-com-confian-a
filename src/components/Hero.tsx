@@ -65,7 +65,7 @@ const Hero = () => {
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-semibold text-lg"
+                className="border-white/60 text-white bg-white/10 hover:bg-white/20 hover:border-white font-semibold text-lg backdrop-blur-sm"
               >
                 <a href="#sobre">
                   Conheça nossa história
