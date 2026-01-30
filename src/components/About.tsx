@@ -1,4 +1,5 @@
 import { Target, Eye, Heart, Wrench, Zap, FileText, Shield, Users, Leaf, Award } from 'lucide-react';
+import aboutImage from '@/assets/about-image.jpg';
 
 const About = () => {
   const values = [
@@ -29,36 +30,54 @@ const About = () => {
           </p>
         </div>
 
-        {/* Mission, Vision, Values Cards */}
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
-          {/* Mission */}
-          <div className="bg-card rounded-2xl p-8 shadow-lg border border-border hover:shadow-xl transition-shadow">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="p-3 bg-gradient-primary rounded-xl">
-                <Target className="w-6 h-6 text-primary-foreground" />
+        {/* Mission, Vision + Image */}
+        <div className="grid lg:grid-cols-2 gap-8 mb-16">
+          {/* Left Column - Mission & Vision */}
+          <div className="space-y-8">
+            {/* Mission */}
+            <div className="bg-card rounded-2xl p-8 shadow-lg border border-border hover:shadow-xl transition-shadow">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="p-3 bg-gradient-primary rounded-xl">
+                  <Target className="w-6 h-6 text-primary-foreground" />
+                </div>
+                <h3 className="font-heading text-xl font-bold text-foreground">Missão</h3>
               </div>
-              <h3 className="font-heading text-xl font-bold text-foreground">Missão</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Resolver o problema do cliente com conhecimento, agilidade e honestidade, 
+                explicando de forma simples o que é possível fazer e entregando apenas 
+                soluções que realmente valem a pena.
+              </p>
             </div>
-            <p className="text-muted-foreground leading-relaxed">
-              Resolver o problema do cliente com conhecimento, agilidade e honestidade, 
-              explicando de forma simples o que é possível fazer e entregando apenas 
-              soluções que realmente valem a pena.
-            </p>
+
+            {/* Vision */}
+            <div className="bg-card rounded-2xl p-8 shadow-lg border border-border hover:shadow-xl transition-shadow">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="p-3 bg-gradient-accent rounded-xl">
+                  <Eye className="w-6 h-6 text-accent-foreground" />
+                </div>
+                <h3 className="font-heading text-xl font-bold text-foreground">Visão</h3>
+              </div>
+              <p className="text-muted-foreground leading-relaxed">
+                Continuar sendo a loja que as pessoas procuram quando querem alguém 
+                que entende, resolve rápido e fala a verdade, acompanhando a evolução 
+                da tecnologia e mantendo essa confiança geração após geração.
+              </p>
+            </div>
           </div>
 
-          {/* Vision */}
-          <div className="bg-card rounded-2xl p-8 shadow-lg border border-border hover:shadow-xl transition-shadow">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="p-3 bg-gradient-accent rounded-xl">
-                <Eye className="w-6 h-6 text-accent-foreground" />
-              </div>
-              <h3 className="font-heading text-xl font-bold text-foreground">Visão</h3>
+          {/* Right Column - Image */}
+          <div className="relative rounded-2xl overflow-hidden shadow-xl">
+            <img 
+              src={aboutImage} 
+              alt="Técnico especializado realizando reparo em smartphone com ferramentas de precisão" 
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6">
+              <p className="text-white font-heading font-semibold text-lg">
+                Mais de 15 anos de experiência em assistência técnica
+              </p>
             </div>
-            <p className="text-muted-foreground leading-relaxed">
-              Continuar sendo a loja que as pessoas procuram quando querem alguém 
-              que entende, resolve rápido e fala a verdade, acompanhando a evolução 
-              da tecnologia e mantendo essa confiança geração após geração.
-            </p>
           </div>
         </div>
 

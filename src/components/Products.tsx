@@ -1,4 +1,5 @@
 import { Smartphone, Shield, Headphones, Battery, Cable, Speaker, Keyboard, Lightbulb, Coffee, Tablet, Camera, Plug } from 'lucide-react';
+import productsImage from '@/assets/products-image.jpg';
 
 const Products = () => {
   const products = [
@@ -19,18 +20,31 @@ const Products = () => {
   return (
     <section id="produtos" className="py-20 bg-secondary/30">
       <div className="container mx-auto px-4">
-        {/* Section Title */}
-        <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1 bg-primary/10 text-primary font-semibold text-sm rounded-full mb-4">
-            Nossos produtos
-          </span>
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Acessórios e muito mais
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Tudo que você precisa para seu celular e muito mais, com a orientação 
-            de quem entende do assunto.
-          </p>
+        {/* Header with Image */}
+        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+          {/* Left - Image */}
+          <div className="relative rounded-2xl overflow-hidden shadow-xl">
+            <img 
+              src={productsImage} 
+              alt="Variedade de acessórios para celular como capas, cabos, fones e carregadores" 
+              className="w-full h-80 object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20" />
+          </div>
+
+          {/* Right - Text */}
+          <div className="text-center lg:text-left">
+            <span className="inline-block px-4 py-1 bg-primary/10 text-primary font-semibold text-sm rounded-full mb-4">
+              Nossos produtos
+            </span>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
+              Acessórios e muito mais
+            </h2>
+            <p className="text-muted-foreground max-w-2xl">
+              Tudo que você precisa para seu celular e muito mais, com a orientação 
+              de quem entende do assunto.
+            </p>
+          </div>
         </div>
 
         {/* Products Grid */}

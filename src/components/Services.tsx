@@ -1,5 +1,6 @@
 import { Wrench, Search, Settings, MessageSquare, Shield, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import servicesImage from '@/assets/services-image.jpg';
 
 const Services = () => {
   const services = [
@@ -38,18 +39,31 @@ const Services = () => {
   return (
     <section id="servicos" className="py-20 bg-background">
       <div className="container mx-auto px-4">
-        {/* Section Title */}
-        <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1 bg-accent/10 text-accent font-semibold text-sm rounded-full mb-4">
-            Nossos serviços
-          </span>
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Assistência técnica completa
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Do diagnóstico ao reparo, oferecemos um serviço completo com transparência 
-            e respeito pelo seu tempo e dinheiro.
-          </p>
+        {/* Header with Image */}
+        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+          {/* Left - Text */}
+          <div className="text-center lg:text-left">
+            <span className="inline-block px-4 py-1 bg-accent/10 text-accent font-semibold text-sm rounded-full mb-4">
+              Nossos serviços
+            </span>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
+              Assistência técnica completa
+            </h2>
+            <p className="text-muted-foreground max-w-2xl">
+              Do diagnóstico ao reparo, oferecemos um serviço completo com transparência 
+              e respeito pelo seu tempo e dinheiro.
+            </p>
+          </div>
+
+          {/* Right - Image */}
+          <div className="relative rounded-2xl overflow-hidden shadow-xl">
+            <img 
+              src={servicesImage} 
+              alt="Técnica realizando diagnóstico de smartphone em central de serviços moderna" 
+              className="w-full h-80 object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-l from-accent/20 to-primary/20" />
+          </div>
         </div>
 
         {/* Services Grid */}
