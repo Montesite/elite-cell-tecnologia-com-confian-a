@@ -1,5 +1,6 @@
 import { Target, Eye, Heart, Wrench, Zap, FileText, Shield, Users, Leaf, Award } from 'lucide-react';
 import aboutImage from '@/assets/about-image.jpg';
+import bgAbout from '@/assets/bg-about.jpg';
 
 const About = () => {
   const values = [
@@ -14,8 +15,15 @@ const About = () => {
   ];
 
   return (
-    <section id="sobre" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+    <section 
+      id="sobre" 
+      className="py-20 relative"
+      style={{ backgroundImage: `url(${bgAbout})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-background/95" />
+      
+      <div className="container mx-auto px-4 relative z-10">
         {/* Section Title */}
         <div className="text-center mb-16">
           <span className="inline-block px-4 py-1 bg-secondary text-primary font-semibold text-sm rounded-full mb-4">
