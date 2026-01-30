@@ -21,7 +21,7 @@ const About = () => {
       style={{ backgroundImage: `url(${bgAbout})`, backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }}
     >
       {/* Overlay */}
-      <div className="absolute inset-0 bg-background/95" />
+      <div className="absolute inset-0 bg-background/70" />
       
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Title */}
