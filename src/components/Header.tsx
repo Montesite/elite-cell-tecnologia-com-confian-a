@@ -1,7 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Phone } from 'lucide-react';
+import { Menu, X, Phone, ShoppingBag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Link, useLocation } from 'react-router-dom';
+
 const Header = () => {
+  const location = useLocation();
+  const isVitrinePage = location.pathname === '/vitrine';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   useEffect(() => {
@@ -27,6 +31,15 @@ const Header = () => {
     href: '#contato',
     label: 'Contato'
   }];
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (isVitrinePage) {
+      // Se está na página vitrine, navegar para home com âncora
+      return;
+    }
+    e.preventDefault();
+    scrollToSection(href);
+  };
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
     if (element) {
@@ -52,12 +65,35 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map(link => <a key={link.href} href={link.href} onClick={e => {
-            e.preventDefault();
-            scrollToSection(link.href);
-          }} className={`font-medium transition-colors hover:text-primary ${isScrolled ? 'text-foreground' : 'text-foreground'}`}>
-                {link.label}
-              </a>)}
+            {navLinks.map(link => (
+              isVitrinePage ? (
+                <Link 
+                  key={link.href} 
+                  to={`/${link.href}`}
+                  className={`font-medium transition-colors hover:text-primary ${isScrolled ? 'text-foreground' : 'text-foreground'}`}
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a 
+                  key={link.href} 
+                  href={link.href} 
+                  onClick={e => handleNavClick(e, link.href)}
+                  className={`font-medium transition-colors hover:text-primary ${isScrolled ? 'text-foreground' : 'text-foreground'}`}
+                >
+                  {link.label}
+                </a>
+              )
+            ))}
+            
+            {/* Botão Vitrine */}
+            <Link 
+              to="/vitrine"
+              className={`font-semibold transition-colors hover:text-accent flex items-center gap-2 ${isScrolled ? 'text-primary' : 'text-primary'}`}
+            >
+              <ShoppingBag className="w-4 h-4" />
+              Vitrine
+            </Link>
           </nav>
 
           {/* CTA Button */}
@@ -79,12 +115,38 @@ const Header = () => {
         {/* Mobile Navigation */}
         {isMenuOpen && <nav className="md:hidden py-4 bg-background/95 backdrop-blur-md rounded-lg mt-2 shadow-lg">
             <div className="flex flex-col gap-2">
-              {navLinks.map(link => <a key={link.href} href={link.href} onClick={e => {
-            e.preventDefault();
-            scrollToSection(link.href);
-          }} className="px-4 py-3 text-foreground font-medium hover:bg-secondary hover:text-primary transition-colors rounded-md">
-                  {link.label}
-                </a>)}
+              {navLinks.map(link => (
+                isVitrinePage ? (
+                  <Link 
+                    key={link.href} 
+                    to={`/${link.href}`}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="px-4 py-3 text-foreground font-medium hover:bg-secondary hover:text-primary transition-colors rounded-md"
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a 
+                    key={link.href} 
+                    href={link.href} 
+                    onClick={e => handleNavClick(e, link.href)}
+                    className="px-4 py-3 text-foreground font-medium hover:bg-secondary hover:text-primary transition-colors rounded-md"
+                  >
+                    {link.label}
+                  </a>
+                )
+              ))}
+              
+              {/* Botão Vitrine Mobile */}
+              <Link 
+                to="/vitrine"
+                onClick={() => setIsMenuOpen(false)}
+                className="px-4 py-3 text-primary font-semibold hover:bg-secondary transition-colors rounded-md flex items-center gap-2"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                Vitrine
+              </Link>
+              
               <div className="px-4 pt-2">
                 <Button asChild className="w-full bg-gradient-accent hover:opacity-90 font-semibold">
                   <a href="https://wa.me/5517999999999" target="_blank" rel="noopener noreferrer">

@@ -1,4 +1,6 @@
-import { Smartphone, Shield, Headphones, Battery, Cable, Speaker, Keyboard, Lightbulb, Coffee, Tablet, Camera, Plug } from 'lucide-react';
+import { Smartphone, Shield, Headphones, Battery, Cable, Speaker, Keyboard, Lightbulb, Coffee, Tablet, Camera, Plug, ShoppingBag, ExternalLink } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
 import productsImage from '@/assets/products-image.jpg';
 import bgProducts from '@/assets/bg-products.jpg';
 
@@ -52,6 +54,56 @@ const Products = () => {
               Tudo que você precisa para seu celular e muito mais, com a orientação 
               de quem entende do assunto.
             </p>
+          </div>
+        </div>
+
+        {/* Vitrine Section */}
+        <div className="bg-gradient-to-r from-primary/20 to-accent/20 rounded-3xl p-8 md:p-12 mb-12 border border-primary/30">
+          <div className="flex flex-col lg:flex-row items-center gap-8">
+            <div className="flex-1 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 bg-primary/20 px-4 py-2 rounded-full mb-4">
+                <ShoppingBag className="w-4 h-4 text-primary" />
+                <span className="text-primary font-semibold text-sm">Vitrine online</span>
+              </div>
+              <h3 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">
+                Confira nossa vitrine virtual
+              </h3>
+              <p className="text-muted-foreground mb-6 max-w-xl">
+                Navegue por todos os nossos produtos com fotos, descrições e preços atualizados. 
+                Veja as novidades e escolha o que precisa sem sair de casa!
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <Button 
+                  asChild
+                  size="lg"
+                  className="bg-gradient-primary hover:opacity-90 font-semibold text-lg px-8 shadow-lg"
+                >
+                  <Link to="/vitrine">
+                    <ShoppingBag className="w-5 h-5 mr-2" />
+                    Acessar vitrine
+                  </Link>
+                </Button>
+                <Button 
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="border-primary/60 text-primary hover:bg-primary/10 font-semibold"
+                >
+                  <a href="https://wa.me/5517999999999" target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    Tirar dúvidas
+                  </a>
+                </Button>
+              </div>
+            </div>
+            <div className="flex-shrink-0">
+              <div className="relative">
+                <div className="absolute inset-0 bg-primary/30 rounded-full blur-2xl" />
+                <div className="relative bg-gradient-primary p-8 rounded-2xl">
+                  <ShoppingBag className="w-24 h-24 text-primary-foreground" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
